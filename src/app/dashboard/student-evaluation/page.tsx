@@ -281,25 +281,34 @@ export default function StudentEvaluationPage() {
                 <div className="card animate-fade-in" style={{ padding: 28 }}>
                     <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 4 }}>Select Class</h2>
                     <p style={{ fontSize: 13, color: "var(--text-muted)", marginBottom: 20 }}>Choose the class to view student evaluations</p>
-                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(110px, 1fr))", gap: 12 }}>
-                        {classes.filter(c => userRole !== "faculty" || facultyAssignments.some(a => a.class === c)).map((cls) => (
-                            <button key={cls} onClick={() => { setSelectedClass(cls); setStep("section"); }}
-                                style={{
-                                    padding: "24px 16px", borderRadius: "var(--radius-md)", border: "2px solid var(--border-subtle)",
-                                    background: "var(--bg-input)", color: "var(--text-primary)", cursor: "pointer",
-                                    fontSize: 24, fontWeight: 700, fontFamily: "inherit", textAlign: "center",
-                                    transition: "all var(--transition-fast)",
-                                }}
-                                onMouseEnter={(e) => { e.currentTarget.style.borderColor = "var(--accent-primary)"; e.currentTarget.style.background = "rgba(99,102,241,0.08)"; }}
-                                onMouseLeave={(e) => { e.currentTarget.style.borderColor = "var(--border-subtle)"; e.currentTarget.style.background = "var(--bg-input)"; }}
-                            >
-                                {cls}
-                                <div style={{ fontSize: 11, fontWeight: 400, color: "var(--text-muted)", marginTop: 6 }}>
-                                    Class
-                                </div>
-                            </button>
-                        ))}
-                    </div>
+                    {classes.filter(c => userRole !== "faculty" || facultyAssignments.some(a => a.class === c)).length === 0 ? (
+                        <div style={{ textAlign: "center", padding: "40px 20px", color: "var(--text-muted)", background: "var(--bg-input)", borderRadius: "var(--radius-md)", border: "1px dashed var(--border-subtle)" }}>
+                            <div style={{ fontSize: 40, marginBottom: 12 }}>🏫</div>
+                            <h3 style={{ fontSize: 16, fontWeight: 700, color: "var(--text-primary)", marginBottom: 4 }}>No Students Or Evaluations Found</h3>
+                            <p style={{ fontSize: 13 }}>There are no enrolled students yet.</p>
+                            <a href="/dashboard/students" className="btn-premium btn-premium-secondary" style={{ display: "inline-block", marginTop: 16, textDecoration: "none" }}>Go to Student Management</a>
+                        </div>
+                    ) : (
+                        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(110px, 1fr))", gap: 12 }}>
+                            {classes.filter(c => userRole !== "faculty" || facultyAssignments.some(a => a.class === c)).map((cls) => (
+                                <button key={cls} onClick={() => { setSelectedClass(cls); setStep("section"); }}
+                                    style={{
+                                        padding: "24px 16px", borderRadius: "var(--radius-md)", border: "2px solid var(--border-subtle)",
+                                        background: "var(--bg-input)", color: "var(--text-primary)", cursor: "pointer",
+                                        fontSize: 24, fontWeight: 700, fontFamily: "inherit", textAlign: "center",
+                                        transition: "all var(--transition-fast)",
+                                    }}
+                                    onMouseEnter={(e) => { e.currentTarget.style.borderColor = "var(--accent-primary)"; e.currentTarget.style.background = "rgba(99,102,241,0.08)"; }}
+                                    onMouseLeave={(e) => { e.currentTarget.style.borderColor = "var(--border-subtle)"; e.currentTarget.style.background = "var(--bg-input)"; }}
+                                >
+                                    {cls}
+                                    <div style={{ fontSize: 11, fontWeight: 400, color: "var(--text-muted)", marginTop: 6 }}>
+                                        Class
+                                    </div>
+                                </button>
+                            ))}
+                        </div>
+                    )}
                 </div>
             )}
 

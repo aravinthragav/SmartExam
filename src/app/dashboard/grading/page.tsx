@@ -196,14 +196,23 @@ export default function UploadPapersPage() {
             {step === "class" && (
                 <div className="card-premium animate-slide-up">
                     <h2 style={{ fontSize: 18, fontWeight: 800, marginBottom: 20 }}>Select Class</h2>
-                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(110px, 1fr))", gap: 12 }}>
-                        {classes.map((cls) => (
-                            <button key={cls} onClick={() => { setSelectedClass(cls); setStep("section"); }}
-                                style={{ padding: "24px 16px", borderRadius: "12px", border: "1px solid var(--border-subtle)", background: "rgba(255,255,255,0.02)", color: "var(--accent-primary)", cursor: "pointer", fontSize: 24, fontWeight: 800 }}>
-                                {cls}
-                            </button>
-                        ))}
-                    </div>
+                    {classes.length === 0 ? (
+                        <div style={{ textAlign: "center", padding: "40px 20px", color: "var(--text-muted)" }}>
+                            <div style={{ fontSize: 40, marginBottom: 12 }}>🏫</div>
+                            <h3 style={{ fontSize: 16, fontWeight: 700, color: "var(--text-primary)", marginBottom: 4 }}>No Students Found</h3>
+                            <p style={{ fontSize: 13 }}>You must enroll students before you can grade their papers.</p>
+                            <a href="/dashboard/students" className="btn-premium btn-premium-primary" style={{ display: "inline-block", marginTop: 16, textDecoration: "none" }}>Go to Student Management</a>
+                        </div>
+                    ) : (
+                        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(110px, 1fr))", gap: 12 }}>
+                            {classes.map((cls) => (
+                                <button key={cls} onClick={() => { setSelectedClass(cls); setStep("section"); }}
+                                    style={{ padding: "24px 16px", borderRadius: "12px", border: "1px solid var(--border-subtle)", background: "rgba(255,255,255,0.02)", color: "var(--accent-primary)", cursor: "pointer", fontSize: 24, fontWeight: 800 }}>
+                                    {cls}
+                                </button>
+                            ))}
+                        </div>
+                    )}
                 </div>
             )}
 

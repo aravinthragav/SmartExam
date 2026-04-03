@@ -58,7 +58,7 @@ async def add_security_headers(request: Request, call_next):
     return response
 
 # CORS
-origins = [o.strip() for o in settings.cors_origins.split(",")] + ["http://127.0.0.1:3000"]
+origins = [o.strip() for o in settings.cors_origins.split(",")] + ["http://127.0.0.1:3000", "http://localhost:3000"]
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,

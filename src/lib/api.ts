@@ -31,6 +31,14 @@ export async function apiRequest<T>(
     });
 
     if (!response.ok) {
+        if (response.status === 401) {
+            // Automatically log out user if token expires
+            if (typeof window !== "undefined") {
+                localStorage.removeItem("token");
+                localStorage.removeItem("userRole");
+                window.location.href = "/login";
+            }
+        }
         let errorData;
         try {
             errorData = await response.json();

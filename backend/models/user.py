@@ -12,7 +12,9 @@ from database import Base
 class UserRole(str, enum.Enum):
     super_admin = "super_admin"
     school_admin = "school_admin"
+    admin = "admin" # Legacy handling
     teacher = "teacher"
+    faculty = "faculty" # Alias for teacher
     student = "student"
 
 
