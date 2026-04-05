@@ -35,7 +35,7 @@ function mapStudent(s: any): StudentRecord {
 
 export async function getStudents(): Promise<StudentRecord[]> {
     try {
-        const students = await api.get<any[]>("/students");
+        const students = await api.get<any[]>("/students/");
         return students.map(mapStudent);
     } catch (error) {
         console.error("Failed to fetch students:", error);

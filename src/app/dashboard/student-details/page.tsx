@@ -33,7 +33,11 @@ export default function StudentDetailsPage() {
     const [formScore, setFormScore] = useState("");
 
     useEffect(() => {
-        setStudents(getStudents());
+        const load = async () => {
+            const data = await getStudents();
+            setStudents(data);
+        };
+        load();
         const role = localStorage.getItem("userRole");
         setUserRole(role);
         if (role === "faculty") {
@@ -50,7 +54,7 @@ export default function StudentDetailsPage() {
         }
     }, []);
 
-    const reload = () => setStudents(getStudents());
+    const reload = async () => setStudents(await getStudents());
 
     const showSuccess = (msg: string) => {
         setSuccessMsg(msg);
@@ -77,15 +81,15 @@ export default function StudentDetailsPage() {
         setFormEmail(""); setFormPhone(""); setFormScore("");
     };
 
-    const handleAdd = () => {
+    const handleAdd = async () => {
         if (!formName || !formRoll || !formEmail) return;
-        addStudent({
+        await addStudent({
             name: formName, rollNo: formRoll, class: formClass || "10", section: formSection || "A",
             academicYear: "2025-2026", parentName: "N/A",
             email: formEmail, phone: formPhone, status: "Active",
             avgScore: formScore ? parseInt(formScore) : 0,
         });
-        reload(); resetForm(); setShowAddForm(false);
+        await reload(); resetForm(); setShowAddForm(false);
         showSuccess(`Student "${formName}" added successfully!`);
     };
 
@@ -96,19 +100,19 @@ export default function StudentDetailsPage() {
         setFormScore(s.avgScore.toString());
     };
 
-    const handleSaveEdit = () => {
+    const handleSaveEdit = async () => {
         if (!editingId) return;
-        updateStudent(editingId, {
+        await updateStudent(editingId, {
             name: formName, rollNo: formRoll, class: formClass, section: formSection,
             email: formEmail, phone: formPhone, avgScore: parseInt(formScore) || 0,
         });
-        reload(); resetForm(); setEditingId(null);
+        await reload(); resetForm(); setEditingId(null);
         showSuccess(`Student "${formName}" updated successfully!`);
     };
 
-    const handleRemove = (id: string, name: string) => {
-        removeStudent(id);
-        reload(); setConfirmDeleteId(null);
+    const handleRemove = async (id: string, name: string) => {
+        await removeStudent(id);
+        await reload(); setConfirmDeleteId(null);
         showSuccess(`"${name}" has been removed from the database.`);
     };
 

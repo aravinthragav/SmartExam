@@ -3,12 +3,16 @@
  * Centralizes authentication and fetch logic.
  */
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1";
+// Force 127.0.0.1 for local dev on Windows to avoid IPv6 resolution blocks (localhost -> ::1)
+const BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api/v1";
 
 export async function apiRequest<T>(
     endpoint: string,
     options: RequestInit = {}
 ): Promise<T> {
+    // Ensure trailing slash for FastAPI routes to avoid 307 redirects (CORS-sensitive)
+    const normalizedEndpoint = endpoint.endsWith("/") ? endpoint : `${endpoint}/`;
+
     const token = typeof window !== "undefined" ? localStorage.getItem("token") : null;
 
     const headers: Record<string, string> = {
@@ -25,7 +29,7 @@ export async function apiRequest<T>(
         ...options.headers,
     };
 
-    const response = await fetch(`${BASE_URL}${endpoint}`, {
+    const response = await fetch(`${BASE_URL}${normalizedEndpoint}`, {
         ...options,
         headers: finalHeaders,
     });

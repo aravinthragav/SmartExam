@@ -10,8 +10,7 @@ from models.evaluation import AIEvaluation
 from middleware.auth import get_current_user
 from models.evaluation import AIEvaluation
 from models.student import Student
-from models.exam import Exam
-from middleware.auth import get_current_user
+from sqlalchemy.orm import joinedload
 from models.user import User
 
 router = APIRouter(prefix="/analytics", tags=["Analytics"])
@@ -92,6 +91,7 @@ async def combined_evaluations_analytics(
     """Provides a flat list of evaluations joined with student and exam context for the frontend dashboard to group."""
     query = (
         select(StudentSubmission, AIEvaluation, Exam, Student)
+        .options(joinedload(Student.user))
         .join(AIEvaluation, StudentSubmission.id == AIEvaluation.submission_id)
         .join(Exam, StudentSubmission.exam_id == Exam.id)
         .join(Student, StudentSubmission.student_user_id == Student.user_id)
@@ -99,7 +99,7 @@ async def combined_evaluations_analytics(
     )
     
     result = await db.execute(query)
-    rows = result.all()
+    rows = result.unique().all() # Use unique() when using joinedload with select()
     
     payload = []
     for sub, ai_eval, exam, student in rows:
